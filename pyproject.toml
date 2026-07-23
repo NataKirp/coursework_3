@@ -1,0 +1,52 @@
+[project]
+name = "coursework-3"
+version = "0.1.0"
+description = "Поиск вакансий с подключением БД"
+authors = [
+    { name = "Наталия Кирпичникова", email = "kirpichnikova.nb@gmail.com" }
+]
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "lint (>=1.2.1,<2.0.0)",
+    "flake8 (>=7.3.0,<8.0.0)",
+    "black (>=26.5.1,<27.0.0)",
+    "isort (>=8.0.1,<9.0.0)",
+    "mypy (>=2.3.0,<3.0.0)",
+    "requests (>=2.34.2,<3.0.0)",
+    "python-dotenv (>=1.2.2,<2.0.0)",
+    "psycopg2 (>=2.9.12,<3.0.0)"
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[black]
+line-length = 119
+exclude = '\.git'
+
+[isort]
+line_length = 119
+force_single_line = true
+
+[mypy]
+disallow_untyped_defs = true
+warn_return_any = true
+exclude = 'venv'
+
+[tool.coverage.report]
+exclude_also = [
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+    "import",
+    "from",
+    "@abstractmethod"
+]
+
+[dependency-groups]
+dev = [
+    "pytest-html (>=4.2.0,<5.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)"
+]
